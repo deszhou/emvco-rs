@@ -1,0 +1,15 @@
+[package]
+name        = "emvco-wasm"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+description = "EMVCo QR codec — WebAssembly (wasm-bindgen) bindings"
+
+[lib]
+# cdylib for the .wasm output; rlib so integration tests can link against it.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+emvco-core = { path = "../emvco-core", features = ["vn", "th"] }
+wasm-bindgen = "0.2"

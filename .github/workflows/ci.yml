@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  # ── Native tests (Linux / macOS / Windows) ──────────────────────────────────
+  test-native:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      # Core tests — the daily loop
+      - name: cargo test emvco-core
+        run: cargo test -p emvco-core
+
+      # Verify that the UniFFI binding crate compiles without leaking dyn Scheme.
+      # If any exported function signature contains a trait object, this fails.
+      - name: cargo check emvco-ffi (FFI boundary guard)
+        run: cargo check -p emvco-ffi
+
+  # ── Mobile bindings generation (Swift + Kotlin) ──────────────────────────────
+  # Generates the Swift and Kotlin UniFFI bindings in CI and uploads them as
+  # artifacts, proving the binding crate stays codegen-clean. On-device /
+  # simulator execution is a later acceptance step, not the iteration loop.
+  mobile-bindings:
+    name: mobile bindings (Swift + Kotlin)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Generate Swift / Kotlin bindings
+        run: ./scripts/generate-bindings.sh
+
+      - name: Upload bindings
+        uses: actions/upload-artifact@v4
+        with:
+          name: emvco-bindings
+          path: |
+            android/lib/src/main/kotlin/
+            swift/Sources/Emvco/
+
+  # ── Lint ─────────────────────────────────────────────────────────────────────
+  lint:
+    name: clippy + fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: cargo clippy
+        run: cargo clippy --workspace -- -D warnings
+
+      - name: cargo fmt
+        run: cargo fmt --all -- --check

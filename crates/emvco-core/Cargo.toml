@@ -1,0 +1,21 @@
+[package]
+name        = "emvco-core"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+description = "EMVCo QR codec core — TLV, CRC-16/CCITT-FALSE, fixed-point amount, scheme abstraction"
+
+[features]
+default = ["vn"]
+vn   = []   # Vietnam: VietQR (NAPAS)
+ph   = []   # Philippines: QR Ph (BSP)
+th   = []   # Thailand: PromptPay, TrueMoney
+kh   = []   # Cambodia: BCEL OneProof
+la   = []   # Laos (reserved)
+full = ["vn", "ph", "th", "kh", "la"]
+
+# No runtime dependencies. UniFFI / wasm-bindgen declarations live entirely in
+# the binding crates (`emvco-ffi`, `emvco-wasm`), which re-declare FFI types and
+# convert to/from these core types. This keeps `emvco-core` binding-agnostic.
+[dependencies]

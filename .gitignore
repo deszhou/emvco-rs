@@ -1,0 +1,33 @@
+/target
+
+# Working design / agent-guidance docs — not committed
+/DESIGN2.md
+/claude.md
+
+# Generated cross-language artifacts (produced by scripts/, not committed)
+/pkg
+/bindings
+
+# web — wasm-pack output + node deps
+/web/pkg
+/web/pkg-node
+/web/node_modules
+
+# android — generated Kotlin bindings, cross-compiled .so, Gradle state
+/android/lib/src/main/kotlin
+/android/lib/src/main/jniLibs
+/android/lib/src/androidTest/assets
+/android/lib/build
+/android/build
+/android/.gradle
+/android/local.properties
+
+# swift — generated bindings + XCFramework + SwiftPM state
+/swift/Sources/Emvco
+/swift/Sources/emvcoffiFFI
+/swift/emvcoffiFFI.xcframework
+/swift/.build
+
+# IDE
+/.idea
+/.vscode

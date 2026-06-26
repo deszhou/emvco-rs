@@ -1,0 +1,21 @@
+[package]
+name        = "emvco-ffi"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+repository.workspace = true
+description = "EMVCo QR codec — UniFFI bindings for Swift, Kotlin, and Python"
+
+[lib]
+name       = "emvcoffi"
+# cdylib: loadable shared library that uniffi-bindgen reads and that Swift/Kotlin load at runtime.
+# lib:    lets cargo check and Rust integration tests link against it.
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/uniffi_bindgen.rs"
+
+[dependencies]
+emvco-core = { path = "../emvco-core", features = ["vn", "th"] }
+uniffi     = { version = "0.29", features = ["cli"] }

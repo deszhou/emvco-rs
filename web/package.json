@@ -1,0 +1,14 @@
+{
+  "name": "@emvco/core",
+  "version": "0.1.0",
+  "description": "EMVCo QR codec — WebAssembly bindings",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "main": "./pkg/emvco.js",
+  "types": "./pkg/emvco.d.ts",
+  "files": ["pkg/"],
+  "scripts": {
+    "build": "wasm-pack build ../crates/emvco-wasm --target web --out-dir ../web/pkg --out-name emvco --release",
+    "build:node": "wasm-pack build ../crates/emvco-wasm --target nodejs --out-dir ../web/pkg-node --out-name emvco --release"
+  }
+}
